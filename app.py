@@ -205,9 +205,9 @@ if uploaded_file is not None:
         q_cols = st.columns(3)
         quick_prompt = None
         if q_cols[0].button("👔 Cocok untuk acara apa?"):
-            quick_prompt = f"Batik {info['nama']} cocok dipakai ke acara apa saja dan padu padan busananya bagaimana?"
+            quick_prompt = f"{info['nama']} cocok dipakai ke acara apa saja dan padu padan busananya bagaimana?"
         if q_cols[1].button("🧺 Cara merawat kainnya?"):
-            quick_prompt = f"Bagaimana cara mencuci dan merawat kain {info['nama']} agar warnanya awet?"
+            quick_prompt = f"Bagaimana cara mencuci dan merawat kain {info['nama'].lower()} agar warnanya awet?"
         if q_cols[2].button("📖 Ceritakan sejarahnya"):
             quick_prompt = f"Ceritakan sejarah singkat dan makna filosofis {info['nama']} dengan bahasa yang menarik!"
 
@@ -236,7 +236,7 @@ if uploaded_file is not None:
                             f"Pertanyaan pengguna: {prompt_to_send}"
                         )
                         response = client.models.generate_content(
-                            model="gemini-2.5-flash",
+                            model="gemini-3.5-flash-lite",
                             contents=system_context
                         )
                         reply = response.text
